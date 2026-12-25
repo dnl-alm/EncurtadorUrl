@@ -10,6 +10,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
+
 @Controller
 @RequestMapping("/urls")
 public class UrlMappingController {
@@ -21,8 +23,12 @@ public class UrlMappingController {
     }
 
     @GetMapping("/{code}")
-    public ResponseEntity<UrlLinkResponse> findByCode(@PathVariable String code) {
-        return ResponseEntity.ok(urlMappingService.findByCode(code));
+    public ResponseEntity<Void> redirect(@PathVariable String code) {
+        UrlLinkResponse link = urlMappingService.findByCode(code);
+
+        return ResponseEntity.status(HttpStatus.FOUND)
+                .location(URI.create(link.originalUrl()))
+                .build();
     }
 
     @PostMapping
