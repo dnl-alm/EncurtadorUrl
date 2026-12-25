@@ -72,9 +72,3 @@ Se o código não existir, a API responde `404`.
 **`SecureRandom` em vez de `Random`.** A sequência gerada por `Random` pode ser prevista a partir de resultados anteriores.
 
 **Colisões tratadas em dois níveis.** O service verifica se o código já existe e, se existir, gera outro. A restrição `unique` no banco cobre o caso de duas requisições simultâneas gerarem o mesmo código, em que ambas passariam pela verificação.
-
-## Próximos passos
-
-- [ ] Redirecionar com `302` e o header `Location`, em vez de devolver a URL em JSON
-- [ ] Devolver o link curto completo no `POST`, e não apenas o código
-- [ ] Adicionar testes de integração
